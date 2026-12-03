@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juguemos — Tenés ganas. Conseguite con quién.</title>
+<meta name="description" content="Pickup deportivo cerca tuyo. Picadito, pádel, tenis, básquet, vóley o corrida: encontrá un partido al que le falta gente y sumate con un toque.">
+<meta name="theme-color" content="#F6F4EE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Juguemos — Tenés ganas. Conseguite con quién.">
+<meta property="og:description" content="Pickup deportivo cerca tuyo. Encontrá con quién jugar en tu barrio.">
+<meta property="og:locale" content="es_AR">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE}
+html{scroll-behavior:smooth}
+a{color:#0E0F12}a:hover{color:#FF5A1F}
+.jg{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:#0E0F12;background:#F6F4EE;-webkit-font-smoothing:antialiased;font-optical-sizing:auto}
+.jg *{box-sizing:border-box}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.eyebrow{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(14,15,18,.64)}
+.display{font-weight:800;letter-spacing:-.035em;line-height:.95;margin:0}
+.em{color:#FF5A1F;font-style:italic}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:800;letter-spacing:-.01em;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s ease,box-shadow .2s ease,background .2s ease}
+.btn:active{transform:scale(.97);opacity:.9}
+.btn-cta{background:#FF5A1F;color:#fff;height:60px;padding:0 8px 0 26px;font-size:19px;box-shadow:0 12px 28px -8px rgba(255,90,31,.5)}
+.btn-cta:hover{color:#fff;transform:translateY(-2px);box-shadow:0 18px 34px -10px rgba(255,90,31,.6)}
+.knob{width:44px;height:44px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;transition:transform .25s cubic-bezier(.2,.9,.3,1.1)}
+.btn-cta:hover .knob{transform:translateX(4px)}
+.btn-ghost{height:60px;padding:0 26px;font-size:16px;color:#0E0F12;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(14,15,18,.2)}
+.btn-ghost:hover{color:#0E0F12;background:#EFEBE0}
+.btn-dark{background:#0E0F12;color:#fff;height:44px;padding:0 20px;font-size:14px}
+.btn-dark:hover{color:#fff;background:#2A2D34}
+.btn-lime{background:#C6F24E;color:#0E0F12;box-shadow:0 12px 28px -8px rgba(198,242,78,.6)}
+.btn-lime:hover{color:#0E0F12}
+.navlink{font-size:15px;font-weight:500;text-decoration:none;color:#0E0F12;padding:10px 14px;border-radius:999px;transition:background .15s,color .15s}
+.navlink:hover{background:#EFEBE0;color:#0E0F12}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600;background:rgba(14,15,18,.06);white-space:nowrap}
+.card{background:#fff;border-radius:24px;border:1px solid rgba(14,15,18,.06);box-shadow:0 1px 0 rgba(14,15,18,.04),0 12px 32px -16px rgba(14,15,18,.18)}
+.phone{width:300px;height:620px;border-radius:46px;background:#0E0F12;padding:9px;box-shadow:0 40px 80px -30px rgba(14,15,18,.5),0 1px 0 rgba(14,15,18,.1);flex-shrink:0}
+.screen{width:100%;height:100%;border-radius:38px;overflow:hidden;background:#F6F4EE;position:relative}
+.tabbar{position:absolute;left:12px;right:12px;bottom:12px;height:56px;border-radius:999px;background:#0E0F12;display:flex;align-items:center;justify-content:space-around;padding:0 10px}
+.sec{padding:80px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:center}
+.hero-visual{zoom:.76}
+.showcase-row .phone{zoom:.78}
+.create-card{zoom:.9}
+.lift{transition:transform .3s cubic-bezier(.2,.9,.3,1.1),box-shadow .3s ease}
+.lift:hover{transform:translateY(-6px)}
+.who-row{transition:background .2s ease}
+.who-row:hover{background:#fff}
+.faq-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:24px 0;font-family:inherit;font-size:20px;font-weight:700;letter-spacing:-.02em;color:#0E0F12;cursor:pointer;text-align:left}
+.faq-btn:hover{color:#FF5A1F}
+.pill-btn{border:0;cursor:pointer;font-family:inherit;border-radius:999px;font-weight:700;transition:background .15s ease,color .15s ease,transform .15s ease}
+.pill-btn:active{transform:scale(.97)}
+.field{height:56px;border-radius:999px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:16px;padding:0 22px;outline:none;width:100%;transition:border-color .2s}
+.field::placeholder{color:rgba(255,255,255,.5)}
+.field:focus{border-color:#C6F24E}
+.jg a:focus-visible,.jg button:focus-visible{outline:3px solid #6EC5FF;outline-offset:3px}
+.nbs{position:relative;display:inline-block;vertical-align:middle}
+.nb{position:absolute;inset:0;display:flex;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.9,.3,1.1)}
+.nb svg{width:100%;height:100%}
+.nb[data-on="false"]{opacity:0;transform:scale(.4) rotate(-90deg)}
+.closing-phones .phone{zoom:.78}
+.flink{color:rgba(255,255,255,.72);text-decoration:none;font-size:15px;font-weight:500}
+.flink:hover{color:#fff}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.toast-loop{animation:toastLoop 7s cubic-bezier(.2,.9,.3,1.1) 1.2s infinite both}
+@keyframes toastLoop{0%{opacity:0;transform:translateY(14px) scale(.94)}6%{opacity:1;transform:none}72%{opacity:1;transform:none}80%,100%{opacity:0;transform:translateY(8px) scale(.97)}}
+.ball-img svg{transition:transform .6s cubic-bezier(.2,.9,.3,1.1)}
+.sport-tile:hover .ball-img svg{transform:rotate(40deg) scale(1.08)}
+.pin-drop{animation:pinDrop .45s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes pinDrop{from{opacity:0;margin-top:-18px}to{opacity:1;margin-top:0}}
+.swap{position:relative;display:inline-grid}
+.swap > *{grid-area:1/1}
+.swap-a{animation:swapA 4.4s ease infinite}
+.swap-b{animation:swapB 4.4s cubic-bezier(.2,.9,.3,1.2) infinite}
+@keyframes swapA{0%,40%{opacity:1;transform:none}36%{transform:scale(.95)}46%,100%{opacity:0;transform:scale(.9)}}
+@keyframes swapB{0%,44%{opacity:0;transform:scale(.85)}52%,92%{opacity:1;transform:none}100%{opacity:0;transform:scale(.95)}}
+.vs-pulse{animation:vsPulse 2.2s ease-in-out infinite}
+@keyframes vsPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.split-pop{animation:splitPop 4.4s cubic-bezier(.2,.9,.3,1.3) infinite}
+@keyframes splitPop{0%,30%{transform:scale(.6);opacity:0}40%,90%{transform:none;opacity:1}100%{opacity:0}}
+@supports (animation-timeline: view()){
+.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+@keyframes rv{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:1101px) and (max-height:1000px){.jg{zoom:.88}}
+@media (min-width:1101px) and (max-height:880px){.jg{zoom:.78}}
+@media (min-width:1101px) and (max-height:780px){.jg{zoom:.7}}
+@media (min-width:1101px) and (max-height:690px){.jg{zoom:.62}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.85);opacity:.5}}
+@keyframes halo{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+.in{animation:up .55s cubic-bezier(.2,.9,.3,1.1) both}
+.d1{animation-delay:.07s}.d2{animation-delay:.14s}.d3{animation-delay:.21s}.d4{animation-delay:.28s}.d5{animation-delay:.6s}
+.pop{animation:pop .35s cubic-bezier(.2,.9,.3,1.1) both}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+.halo{animation:halo 2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.in,.pop,.pulse,.halo,.float,.toast-loop,.pin-drop,.swap-a,.swap-b,.vs-pulse,.split-pop,.rv{animation:none !important}.swap-b{opacity:0}html{scroll-behavior:auto}}
+@media (max-width:1100px){
+.navlinks{display:none !important}
+.menu-btn{display:inline-flex !important}
+.navpill{width:100%}
+.hero-grid{grid-template-columns:minmax(0,1fr) !important;gap:56px !important}
+.hero-visual{max-width:600px;width:100%;margin:0 auto}
+.grid2{grid-template-columns:minmax(0,1fr) !important;gap:48px !important}
+.text-first{order:-1}
+.sports-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+.bento{grid-template-columns:minmax(0,1fr) !important}
+.steps{grid-template-columns:minmax(0,1fr) !important;gap:16px !important}
+.steps-line{display:none !important}
+.who-row{grid-template-columns:44px minmax(0,1fr) !important;row-gap:8px !important}
+.who-body,.who-tag{grid-column:2}
+.rival{padding:48px 32px !important}
+.cta-block{padding:56px 32px !important}
+.cta-grid{grid-template-columns:minmax(0,1fr) !important}
+.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.strip{grid-template-columns:minmax(0,1fr) !important;padding:8px 0 !important}
+.strip > div{border-left:0 !important;border-right:0 !important;border-bottom:1px solid rgba(14,15,18,0.08);padding:28px 24px !important}
+.strip > div:last-child{border-bottom:0}
+.closing-phones{height:520px !important;max-width:560px;width:100%;margin:0 auto}
+.closing-circle{top:auto !important;bottom:560px;width:460px !important;height:460px !important;right:-200px !important}
+}
+@media (max-width:640px){
+.wrap{padding:0 20px !important}
+.sec{padding:64px 0 !important}
+.hide-sm{display:none !important}
+.hero{padding:36px 0 56px !important}
+.hero-visual{height:640px !important;zoom:.86}
+.pA{left:50% !important;top:0 !important;transform:translateX(-50%)}
+.pB,.hero-circle{display:none !important}
+.toast{left:0 !important;right:0 !important;bottom:0 !important;margin:0 auto}
+.btn-cta{width:100%;justify-content:space-between}
+.btn-ghost{width:100%;justify-content:center}
+.sports-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.sport-tile{height:156px !important}
+.stage{padding:28px 14px !important;min-height:0 !important}
+.map-stage{height:600px !important;border-radius:28px !important}
+.map-head{flex-direction:column;align-items:flex-start !important}
+.map-card{left:12px !important;right:12px !important;width:auto !important;bottom:12px !important}
+.rival{padding:36px 20px !important;border-radius:28px !important}
+.cta-block{padding:44px 20px !important;border-radius:28px !important}
+.showcase-row{justify-content:flex-start !important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px !important;padding:8px 20px 24px !important}
+.showcase-row > *{scroll-snap-align:center}
+.footer-grid{grid-template-columns:minmax(0,1fr) !important}
+.closing-phones{height:520px !important}
+.cp-side{display:none !important}
+.cp-mid{left:50% !important;margin-left:0 !important;transform:translateX(-50%)}
+.closing-circle{bottom:780px !important}
+.faq-btn{font-size:18px}
+}
+
+[hidden]{display:none !important}
+#thanksBox{display:flex}
+.role-btn{background:rgba(255,255,255,0.08);color:#fff}
+.role-btn[aria-pressed="true"]{background:#C6F24E;color:#0E0F12}
+.map-filter{height:40px;padding:0 16px;font-size:14px;background:#fff;color:#0E0F12;box-shadow:0 6px 16px -10px rgba(14,15,18,.4);display:inline-flex;align-items:center;gap:8px}
+.map-filter[aria-pressed="true"]{background:#0E0F12;color:#fff}
+.map-filter .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.pin{position:absolute;transform:translate(-50%,-100%);color:#fff;font-size:13px;font-weight:800;height:32px;padding:0 12px;border:0;box-shadow:0 8px 18px -8px rgba(14,15,18,.5);z-index:1;transition:transform .2s cubic-bezier(.2,.9,.3,1.1)}
+.pin.on{transform:translate(-50%,-100%) scale(1.15);border:2px solid #fff;z-index:3}
+.pin .tail{position:absolute;left:50%;bottom:-6px;margin-left:-6px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid currentColor}
+.faq-ico{width:36px;height:36px;border-radius:50%;background:#EFEBE0;color:#0E0F12;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s ease,background .2s ease}
+.faq-item.open .faq-ico{transform:rotate(45deg);background:#FF5A1F;color:#fff}
+</style>
+</head>
+<body>
+<div class="jg" id="top" style="width: 100%; min-height: 100vh; overflow-x: hidden">
+
+<!-- NAV -->
+<header style="position: sticky; top: 0; z-index: 50; padding: 14px 0 10px; background: linear-gradient(180deg, rgba(246,244,238,0.96) 0%, rgba(246,244,238,0.7) 70%, rgba(246,244,238,0) 100%)">
+<div class="wrap" style="display: flex; justify-content: center">
+<div class="navpill" style="display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 16px; background: rgba(255,255,255,0.86); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border: 1px solid rgba(14,15,18,0.08); border-radius: 999px; box-shadow: 0 1px 0 rgba(14,15,18,0.04), 0 12px 32px -16px rgba(14,15,18,0.18)">
+<a href="#top" aria-label="Juguemos, volver arriba" style="display: flex; align-items: center; text-decoration: none; color: #0E0F12; padding: 0 6px 0 4px; font-weight: 800; font-size: 22px; letter-spacing: -0.045em; line-height: 1">juguem<span class="nbs" aria-hidden="true" style="width: 16px; height: 16px; margin: 0 1px; transform: translateY(1px)"><span class="nb" data-on="true"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke="#0E0F12" stroke-width="7"></circle><polygon points="50.0,31.0 68.1,44.1 61.2,65.4 38.8,65.4 31.9,44.1" fill="#0E0F12"></polygon></svg></span><span class="nb" data-on="false"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#E8F04A"></circle><path d="M12 24 C44 36 44 64 12 76" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"></path></svg></span><span class="nb" data-on="false"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#C9F03C"></circle><path d="M12 24 C42 36 42 64 12 76 M88 24 C58 36 58 64 88 76" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"></path></svg></span><span class="nb" data-on="false"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#F38A2A"></circle><path d="M50 3 V97 M3 50 H97 M20 12 C38 32 38 68 20 88 M80 12 C62 32 62 68 80 88" fill="none" stroke="#2A1608" stroke-width="6"></path></svg></span><span class="nb" data-on="false"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke="#0E0F12" stroke-width="7"></circle><path d="M50 50 C50 30 60 16 78 10 A44 44 0 0 1 93 36 C78 34 64 40 50 50 Z" fill="#2563EB"></path><path d="M50 50 C34 60 18 60 7 54 A44 44 0 0 0 14 76 C30 76 42 64 50 50 Z" fill="#FFD23F"></path></svg></span><span class="nb" data-on="false"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><rect x="42" y="0" width="16" height="12" rx="4" fill="#0E0F12"></rect><circle cx="50" cy="56" r="38" fill="#FFFFFF" stroke="#0E0F12" stroke-width="9"></circle><path d="M50 56 L64 40" stroke="#DC2626" stroke-width="8" stroke-linecap="round"></path></svg></span></span>s</a>
+<span class="navlinks" aria-hidden="true" style="width: 1px; height: 20px; background: rgba(14,15,18,0.12); margin: 0 6px"></span>
+<nav class="navlinks" aria-label="Principal" style="display: flex; gap: 2px">
+<a class="navlink" href="#producto">Deportes</a>
+<a class="navlink" href="#problema">Por qué</a>
+<a class="navlink" href="#mapa">Mapa</a>
+<a class="navlink" href="#anotate">La app</a>
+<a class="navlink" href="#preguntas">Preguntas</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 6px; margin-left: auto; padding-left: 6px">
+<a class="btn btn-dark" href="#anotate">Descargar</a>
+<button class="menu-btn pill-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" style="display: none; width: 44px; height: 44px; align-items: center; justify-content: center; background: #EFEBE0; color: #0E0F12">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</button>
+</div>
+</div>
+</div>
+<div id="mobileMenu" class="wrap pop" style="margin-top: 8px" hidden>
+<nav aria-label="Menú móvil" style="background: #fff; border-radius: 24px; padding: 8px; display: flex; flex-direction: column; border: 1px solid rgba(14,15,18,0.08); box-shadow: 0 20px 40px -20px rgba(14,15,18,0.3)">
+<a class="navlink" href="#producto" data-close style="font-size: 20px; font-weight: 700; padding: 12px 8px; border-radius: 14px">Deportes</a>
+<a class="navlink" href="#problema" data-close style="font-size: 20px; font-weight: 700; padding: 12px 8px; border-radius: 14px">Por qué</a>
+<a class="navlink" href="#mapa" data-close style="font-size: 20px; font-weight: 700; padding: 12px 8px; border-radius: 14px">Mapa</a>
+<a class="navlink" href="#anotate" data-close style="font-size: 20px; font-weight: 700; padding: 12px 8px; border-radius: 14px">La app</a>
+<a class="navlink" href="#preguntas" data-close style="font-size: 20px; font-weight: 700; padding: 12px 8px; border-radius: 14px">Preguntas</a>
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="position: relative; padding: 28px 0 40px">
+<div class="wrap hero-grid" style="display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,0.95fr); gap: 40px; align-items: center">
+<div>
+<p class="eyebrow in" style="margin: 0 0 20px; display: flex; align-items: center; gap: 10px"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #FF5A1F; display: inline-block"></span>Pickup deportivo · Cerca tuyo</p>
+<h1 class="display in d1" style="font-size: clamp(50px, 5.8vw, 84px); letter-spacing: -0.04em; line-height: 0.93">Tenés ganas.<br><span class="em">Conseguite</span><br>con quién.</h1>
+<p class="in d2" style="font-size: clamp(17px, 1.3vw, 19px); line-height: 1.45; color: rgba(14,15,18,0.72); max-width: 500px; margin: 22px 0 0">Partidos armados por gente de tu barrio a los que les falta alguien. Picadito, pádel, tenis, básquet, vóley o corrida: lo encontrás cerca, te sumás con un toque y a jugar.</p>
+<div class="in d3" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px">
+<a class="btn btn-cta" href="#anotate">Quiero jugar<span class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+<a class="btn btn-ghost" href="#mapa">Ver el mapa</a>
+</div>
+<p class="mono in d4" style="font-size: 12px; color: rgba(14,15,18,0.64); margin: 20px 0 0; letter-spacing: 0.02em">Anotate y te avisamos apenas salga la app.</p>
+</div>
+
+<div class="hero-visual in d2" role="img" aria-label="La app Juguemos: pantalla de inicio con partidos cerca y mapa con pines por deporte" style="position: relative; height: 660px; margin: 0 auto; width: 100%; max-width: 640px">
+<div class="hero-circle" aria-hidden="true" style="position: absolute; right: -40px; top: 70px; width: 380px; height: 380px; border-radius: 50%; background: #FF5A1F; opacity: 0.95"></div>
+
+<!-- Phone B: mapa -->
+<div class="phone pB float" style="position: absolute; right: 0; top: 0; width: 270px; height: 560px; border-radius: 42px; padding: 8px">
+<div class="screen" style="border-radius: 35px; background: linear-gradient(135deg, #E8E5DA 0%, #DDD9CC 100%)">
+<div style="position: absolute; left: -40px; top: 120px; width: 220px; height: 220px; border-radius: 50%; background: rgba(110,197,255,0.15)"></div>
+<div style="position: absolute; right: -50px; top: 300px; width: 200px; height: 200px; border-radius: 50%; background: rgba(198,242,78,0.12)"></div>
+<div style="position: absolute; left: -20px; right: -20px; top: 210px; height: 10px; background: rgba(255,255,255,0.75); transform: rotate(-14deg)"></div>
+<div style="position: absolute; left: 120px; top: -20px; bottom: -20px; width: 9px; background: rgba(255,255,255,0.75); transform: rotate(8deg)"></div>
+<div style="position: absolute; left: -20px; right: -20px; top: 380px; height: 6px; background: rgba(255,255,255,0.6); transform: rotate(6deg)"></div>
+<div style="position: absolute; left: 14px; right: 14px; top: 40px; height: 40px; border-radius: 999px; background: #fff; display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 12px; color: rgba(14,15,18,0.64); box-shadow: 0 8px 20px -12px rgba(14,15,18,0.3)">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Palermo y alrededores
+</div>
+<div style="position: absolute; left: 22%; top: 30%; transform: translate(-50%,-100%); background: #16A34A; color: #fff; font-weight: 800; font-size: 11px; padding: 5px 9px; border-radius: 999px; box-shadow: 0 6px 14px -6px rgba(14,15,18,0.4)">20:30</div>
+<div style="position: absolute; left: 72%; top: 24%; transform: translate(-50%,-100%); background: #2563EB; color: #fff; font-weight: 800; font-size: 11px; padding: 5px 9px; border-radius: 999px; box-shadow: 0 6px 14px -6px rgba(14,15,18,0.4)">19:00</div>
+<div style="position: absolute; left: 60%; top: 52%; transform: translate(-50%,-100%) scale(1.15); background: #EA580C; color: #fff; font-weight: 800; font-size: 11px; padding: 5px 9px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 8px 18px -6px rgba(14,15,18,0.45)">18:30</div>
+<div style="position: absolute; left: 30%; top: 62%; transform: translate(-50%,-100%); background: #9333EA; color: #fff; font-weight: 800; font-size: 11px; padding: 5px 9px; border-radius: 999px; box-shadow: 0 6px 14px -6px rgba(14,15,18,0.4)">19:30</div>
+<div style="position: absolute; left: 44%; top: 42%; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: #6EC5FF; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(110,197,255,0.25)"></div>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 80px; background: #fff; border-radius: 20px; padding: 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 12px 30px -14px rgba(14,15,18,0.35)">
+<div style="width: 40px; height: 40px; border-radius: 12px; background: #EA580C; flex-shrink: 0"></div>
+<div style="min-width: 0">
+<div class="mono" style="font-size: 9px; font-weight: 600; color: rgba(14,15,18,0.64)">MAÑANA · 18:30</div>
+<div style="font-size: 13px; font-weight: 700; letter-spacing: -0.01em">Básquet 3v3 al aire libre</div>
+<div style="font-size: 11px; color: rgba(14,15,18,0.64)">Recoleta · Gratis</div>
+</div>
+</div>
+<div class="tabbar" style="height: 52px; left: 10px; right: 10px; bottom: 10px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 12 3l9 9"></path><path d="M5 10v10h14V10"></path></svg>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path></svg>
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #FF5A1F; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6A8 8 0 1 1 21 12z"></path></svg>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+</div>
+</div>
+</div>
+
+<!-- Phone A: inicio -->
+<div class="phone pA" style="position: absolute; left: 20px; top: 50px; z-index: 2">
+<div class="screen" style="padding: 46px 16px 0">
+<div style="display: flex; justify-content: space-between; align-items: flex-start">
+<div>
+<div class="mono" style="font-size: 10px; letter-spacing: 0.08em; color: rgba(14,15,18,0.64)">● PALERMO</div>
+<div style="font-size: 27px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-top: 4px">Buenas, <span class="em">Tomás</span></div>
+</div>
+<div style="width: 38px; height: 38px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 0 rgba(14,15,18,0.04), 0 8px 20px -12px rgba(14,15,18,0.25)">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E0F12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10 21a2 2 0 0 0 4 0"></path></svg>
+</div>
+</div>
+<div style="margin-top: 16px; background: #0E0F12; border-radius: 22px; padding: 16px; position: relative; overflow: hidden">
+<div style="position: absolute; right: -54px; top: -64px; width: 160px; height: 160px; border-radius: 50%; background: #FF5A1F; opacity: 0.95"></div>
+<div style="position: relative">
+<div class="mono" style="font-size: 10px; letter-spacing: 0.08em; color: #C6F24E">▸ JUEGO RÁPIDO</div>
+<div style="font-size: 20px; font-weight: 800; letter-spacing: -0.025em; color: #fff; margin-top: 6px; line-height: 1.1">Picadito hoy,<br>20:30</div>
+<div style="font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 4px">Faltan 3 · a 800 m</div>
+<div style="display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; background: #C6F24E; color: #0E0F12; font-weight: 800; font-size: 12px; padding: 8px 14px; border-radius: 999px">Sumarme <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0E0F12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+</div>
+</div>
+<div style="display: flex; gap: 9px; margin-top: 16px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 10px; font-weight: 600"><span style="width: 40px; height: 40px; border-radius: 50%; background: #16A34A; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M5 8c4 2 10 2 14 0M5 16c4-2 10-2 14 0"></path></svg></span>Fútbol</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 10px; font-weight: 600"><span style="width: 40px; height: 40px; border-radius: 50%; background: #2563EB; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M5 8c4 2 10 2 14 0M5 16c4-2 10-2 14 0"></path></svg></span>Pádel</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 10px; font-weight: 600"><span style="width: 40px; height: 40px; border-radius: 50%; background: #EAB308; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M5 8c4 2 10 2 14 0M5 16c4-2 10-2 14 0"></path></svg></span>Tenis</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 10px; font-weight: 600"><span style="width: 40px; height: 40px; border-radius: 50%; background: #EA580C; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M5 8c4 2 10 2 14 0M5 16c4-2 10-2 14 0"></path></svg></span>Básquet</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 10px; font-weight: 600"><span style="width: 40px; height: 40px; border-radius: 50%; background: #9333EA; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M5 8c4 2 10 2 14 0M5 16c4-2 10-2 14 0"></path></svg></span>Vóley</div>
+</div>
+<div style="display: flex; gap: 6px; margin-top: 16px">
+<span class="chip" style="background: #0E0F12; color: #fff; font-size: 11px">Hoy</span>
+<span class="chip" style="font-size: 11px">Cerca tuyo</span>
+<span class="chip" style="font-size: 11px">Buscan rival</span>
+</div>
+<div style="margin-top: 12px; background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid rgba(14,15,18,0.06); box-shadow: 0 12px 32px -16px rgba(14,15,18,0.18)">
+<div style="height: 5px; background: #2563EB"></div>
+<div style="padding: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span class="mono" style="font-size: 10px; font-weight: 600">2v2 · AVANZADO</span>
+<span class="chip" style="background: rgba(198,242,78,0.45); font-size: 10px; padding: 4px 8px">1 libre</span>
+</div>
+<div style="font-size: 17px; font-weight: 700; letter-spacing: -0.025em; margin-top: 6px">Pádel mixto, falta uno</div>
+<div style="font-size: 11px; color: rgba(14,15,18,0.64); margin-top: 2px">Belgrano · 2,3 km · Hoy 19:00</div>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(180deg, rgba(246,244,238,0) 0%, #F6F4EE 45%)"></div>
+<div class="tabbar">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 12 3l9 9"></path><path d="M5 10v10h14V10"></path></svg>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path></svg>
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #FF5A1F; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6A8 8 0 1 1 21 12z"></path></svg>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+</div>
+</div>
+</div>
+
+<!-- Toast -->
+<div class="toast toast-loop" style="position: absolute; left: -10px; bottom: 36px; z-index: 3; width: 290px; background: #C6F24E; border-radius: 22px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 20px 40px -16px rgba(14,15,18,0.45)">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #0E0F12; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C6F24E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"></path></svg></span>
+<div>
+<div style="font-weight: 800; font-size: 17px; letter-spacing: -0.02em">¡Estás dentro!</div>
+<div class="mono" style="font-size: 11px; font-weight: 600; margin-top: 2px">PICADITO · HOY 20:30 · 8/10</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DEPORTES (transición, sin prueba social inventada) -->
+<section id="producto" style="padding: 16px 0 88px; scroll-margin-top: 88px">
+<div class="wrap">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px">
+<div>
+<p class="eyebrow" style="margin: 0 0 14px">▸ Arrancamos con</p>
+<h2 class="display" style="font-size: clamp(32px, 3.6vw, 52px); max-width: 920px">Seis deportes. <span class="em">Tu barrio.</span> Hoy.</h2>
+</div>
+<p style="max-width: 320px; margin: 0; font-size: 16px; line-height: 1.45; color: rgba(14,15,18,0.72)">Cada deporte tiene su color, así lo reconocés de un vistazo en la lista y en el mapa. Del F5 de los miércoles al 2v2 de pádel.</p>
+</div>
+<div class="sports-grid rv" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px">
+<div class="sport-tile lift" style="background: #16A34A; border-radius: 26px; padding: 20px; height: 176px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; color: #fff">
+<div class="ball-img" style="position: absolute; right: -38px; bottom: -42px; width: 160px; height: 160px; filter: blur(2.5px); opacity: 0.62"><svg width="160" height="160" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="shtfutbol" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"></stop><stop offset=".55" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".28"></stop></radialGradient><clipPath id="cltfutbol"><circle cx="50" cy="50" r="46"></circle></clipPath></defs><circle cx="50" cy="50" r="46" fill="#FAFAF7"></circle><g clip-path="url(#cltfutbol)"><polygon points="50.0,36.0 63.3,45.7 58.2,61.3 41.8,61.3 36.7,45.7" fill="#14161A"></polygon><path d="M50.0 36.0 L50.0 17.0" stroke="#14161A" stroke-width="2.4"></path><polygon points="69.4,23.3 64.7,8.8 77.0,-0.2 89.4,8.8 84.7,23.3" fill="#14161A"></polygon><path d="M50.0 17.0 L39.6 9.3 M50.0 17.0 L60.4 9.3" stroke="#14161A" stroke-width="2.4"></path><path d="M63.3 45.7 L81.4 39.8" stroke="#14161A" stroke-width="2.4"></path><polygon points="81.4,60.2 93.7,51.2 106.1,60.2 101.4,74.7 86.1,74.7" fill="#14161A"></polygon><path d="M81.4 39.8 L85.5 27.5 M81.4 39.8 L91.9 47.3" stroke="#14161A" stroke-width="2.4"></path><path d="M58.2 61.3 L69.4 76.7" stroke="#14161A" stroke-width="2.4"></path><polygon points="50.0,83.0 62.4,92.0 57.6,106.5 42.4,106.5 37.6,92.0" fill="#14161A"></polygon><path d="M69.4 76.7 L82.3 76.8 M69.4 76.7 L65.5 89.0" stroke="#14161A" stroke-width="2.4"></path><path d="M41.8 61.3 L30.6 76.7" stroke="#14161A" stroke-width="2.4"></path><polygon points="18.6,60.2 13.9,74.7 -1.4,74.7 -6.1,60.2 6.3,51.2" fill="#14161A"></polygon><path d="M30.6 76.7 L34.5 89.0 M30.6 76.7 L17.7 76.8" stroke="#14161A" stroke-width="2.4"></path><path d="M36.7 45.7 L18.6 39.8" stroke="#14161A" stroke-width="2.4"></path><polygon points="30.6,23.3 15.3,23.3 10.6,8.8 23.0,-0.2 35.3,8.8" fill="#14161A"></polygon><path d="M18.6 39.8 L8.1 47.3 M18.6 39.8 L14.5 27.5" stroke="#14161A" stroke-width="2.4"></path></g><circle cx="50" cy="50" r="46" fill="url(#shtfutbol)"></circle><circle cx="50" cy="50" r="46" fill="none" stroke="#14161A" stroke-opacity=".25" stroke-width="1.5"></circle></svg></div>
+<div style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), transparent 60%)"></div>
+<div style="position: relative; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; text-shadow: 0 2px 14px rgba(0,0,0,0.28)">Fútbol</div>
+<span class="mono" style="position: relative; align-self: flex-start; background: rgba(255,255,255,0.92); color: #0E0F12; font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 999px; white-space: nowrap">F5 · F7 · F8 · F11</span>
+</div>
+<div class="sport-tile lift" style="background: #2563EB; border-radius: 26px; padding: 20px; height: 176px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; color: #fff">
+<div class="ball-img" style="position: absolute; right: -38px; bottom: -42px; width: 160px; height: 160px; filter: blur(2.5px); opacity: 0.62"><svg width="160" height="160" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="shtpadel" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"></stop><stop offset=".55" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".28"></stop></radialGradient><clipPath id="cltpadel"><circle cx="50" cy="50" r="46"></circle></clipPath></defs><circle cx="50" cy="50" r="46" fill="#E8F04A"></circle><g clip-path="url(#cltpadel)"><path d="M10 22 C42 34 42 66 10 78 M90 22 C58 34 58 66 90 78" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path></g><circle cx="50" cy="50" r="46" fill="url(#shtpadel)"></circle></svg></div>
+<div style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), transparent 60%)"></div>
+<div style="position: relative; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; text-shadow: 0 2px 14px rgba(0,0,0,0.28)">Pádel</div>
+<span class="mono" style="position: relative; align-self: flex-start; background: rgba(255,255,255,0.92); color: #0E0F12; font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 999px">1v1 · 2v2</span>
+</div>
+<div class="sport-tile lift" style="background: #EAB308; border-radius: 26px; padding: 20px; height: 176px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; color: #0E0F12">
+<div class="ball-img" style="position: absolute; right: -38px; bottom: -42px; width: 160px; height: 160px; filter: blur(2.5px); opacity: 0.62"><svg width="160" height="160" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="shttenis" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"></stop><stop offset=".55" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".28"></stop></radialGradient><clipPath id="clttenis"><circle cx="50" cy="50" r="46"></circle></clipPath></defs><circle cx="50" cy="50" r="46" fill="#C9F03C"></circle><g clip-path="url(#clttenis)"><path d="M10 22 C42 34 42 66 10 78 M90 22 C58 34 58 66 90 78" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"></path></g><circle cx="50" cy="50" r="46" fill="url(#shttenis)"></circle></svg></div>
+<div style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), transparent 60%)"></div>
+<div style="position: relative; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; text-shadow: 0 1px 10px rgba(255,255,255,0.55)">Tenis</div>
+<span class="mono" style="position: relative; align-self: flex-start; background: rgba(255,255,255,0.92); color: #0E0F12; font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 999px">1v1 · 2v2</span>
+</div>
+<div class="sport-tile lift" style="background: #EA580C; border-radius: 26px; padding: 20px; height: 176px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; color: #fff">
+<div class="ball-img" style="position: absolute; right: -38px; bottom: -42px; width: 160px; height: 160px; filter: blur(2.5px); opacity: 0.62"><svg width="160" height="160" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="shtbasquet" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"></stop><stop offset=".55" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".28"></stop></radialGradient><clipPath id="cltbasquet"><circle cx="50" cy="50" r="46"></circle></clipPath></defs><circle cx="50" cy="50" r="46" fill="#F38A2A"></circle><g clip-path="url(#cltbasquet)" fill="none" stroke="#2A1608" stroke-width="3"><path d="M50 2 V98 M2 50 H98"></path><path d="M20 10 C40 30 40 70 20 90 M80 10 C60 30 60 70 80 90"></path></g><circle cx="50" cy="50" r="46" fill="url(#shtbasquet)"></circle></svg></div>
+<div style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), transparent 60%)"></div>
+<div style="position: relative; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; text-shadow: 0 2px 14px rgba(0,0,0,0.28)">Básquet</div>
+<span class="mono" style="position: relative; align-self: flex-start; background: rgba(255,255,255,0.92); color: #0E0F12; font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 999px">1v1 · 2v2 · 3v3</span>
+</div>
+<div class="sport-tile lift" style="background: #9333EA; border-radius: 26px; padding: 20px; height: 176px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; color: #fff">
+<div class="ball-img" style="position: absolute; right: -38px; bottom: -42px; width: 160px; height: 160px; filter: blur(2.5px); opacity: 0.62"><svg width="160" height="160" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="shtvoleibol" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"></stop><stop offset=".55" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".28"></stop></radialGradient><clipPath id="cltvoleibol"><circle cx="50" cy="50" r="46"></circle></clipPath></defs><circle cx="50" cy="50" r="46" fill="#FAFAF7"></circle><g clip-path="url(#cltvoleibol)"><path d="M50 50 C50 30 62 14 82 8 L98 30 C80 30 66 40 50 50 Z" fill="#2E6CF0"></path><path d="M50 50 C32 60 14 60 2 52 L6 80 C22 80 38 66 50 50 Z" fill="#FFD23F"></path><g fill="none" stroke="#14161A" stroke-opacity=".55" stroke-width="2.4"><path d="M50 50 C50 30 62 14 82 8 M50 50 C66 40 80 30 98 30 M50 50 C32 60 14 60 2 52 M50 50 C38 66 22 80 6 80 M50 50 C58 66 60 84 54 98 M50 50 C62 64 78 72 96 70"></path></g></g><circle cx="50" cy="50" r="46" fill="url(#shtvoleibol)"></circle></svg></div>
+<div style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), transparent 60%)"></div>
+<div style="position: relative; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; text-shadow: 0 2px 14px rgba(0,0,0,0.28)">Vóley</div>
+<span class="mono" style="position: relative; align-self: flex-start; background: rgba(255,255,255,0.92); color: #0E0F12; font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 999px">1v1 · 2v2 · 3v3</span>
+</div>
+<div class="sport-tile lift" style="background: #DC2626; border-radius: 26px; padding: 20px; height: 176px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; color: #fff">
+<div class="ball-img" style="position: absolute; right: -38px; bottom: -42px; width: 160px; height: 160px; filter: blur(2.5px); opacity: 0.62"><svg width="160" height="160" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="shtrunning" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"></stop><stop offset=".55" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".28"></stop></radialGradient><clipPath id="cltrunning"><circle cx="50" cy="50" r="46"></circle></clipPath></defs><rect x="43" y="0" width="14" height="9" rx="3" fill="#2A2D34"></rect><rect x="78" y="12" width="9" height="12" rx="3" fill="#2A2D34" transform="rotate(45 82 18)"></rect><circle cx="50" cy="54" r="42" fill="#2A2D34"></circle><circle cx="50" cy="54" r="34" fill="#FAFAF7"></circle><path d="M80.0 54.0 L76.0 54.0" stroke="#14161A" stroke-width="2.6" stroke-linecap="round"></path><path d="M76.0 69.0 L72.5 67.0" stroke="#14161A" stroke-width="2.6" stroke-linecap="round"></path><path d="M65.0 80.0 L63.0 76.5" stroke="#14161A" stroke-width="2.6" stroke-linecap="round"></path><path d="M50.0 84.0 L50.0 80.0" stroke="#14161A" stroke-width="2.6" stroke-linecap="round"></path><path d="M35.0 80.0 L37.0 76.5" stroke="#14161A" stroke-width="2.6" stroke-linecap="round"></path><path d="M24.0 69.0 L27.5 67.0" stroke="#14161A" stroke-width="2.6" stroke-linecap="round"></path><path d="M20.0 54.0 L24.0 54.0" stroke="#14161A" stroke-width="2.6" stroke-linecap="round"></path><path d="M24.0 39.0 L27.5 41.0" stroke="#14161A" stroke-width="2.6" stroke-linecap="round"></path><path d="M35.0 28.0 L37.0 31.5" stroke="#14161A" stroke-width="2.6" stroke-linecap="round"></path><path d="M50.0 24.0 L50.0 28.0" stroke="#14161A" stroke-width="2.6" stroke-linecap="round"></path><path d="M65.0 28.0 L63.0 31.5" stroke="#14161A" stroke-width="2.6" stroke-linecap="round"></path><path d="M76.0 39.0 L72.5 41.0" stroke="#14161A" stroke-width="2.6" stroke-linecap="round"></path><path d="M50 54 L64 38" stroke="#DC2626" stroke-width="3.4" stroke-linecap="round"></path><circle cx="50" cy="54" r="3.6" fill="#14161A"></circle></svg></div>
+<div style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), transparent 60%)"></div>
+<div style="position: relative; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; text-shadow: 0 2px 14px rgba(0,0,0,0.28)">Running</div>
+<span class="mono" style="position: relative; align-self: flex-start; background: rgba(255,255,255,0.92); color: #0E0F12; font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 999px">Grupal</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROBLEMA / SOLUCIÓN -->
+<section id="problema" class="sec" style="background: #EFEBE0; scroll-margin-top: 88px">
+<div class="wrap">
+<p class="eyebrow" style="margin: 0 0 14px">▸ El problema</p>
+<h2 class="display" style="font-size: clamp(32px, 3.8vw, 54px); max-width: 980px">El partido no se cae por falta de ganas. Se cae porque <span class="em">faltan dos.</span></h2>
+<div class="grid2 rv" style="margin-top: 40px; align-items: stretch; gap: 20px">
+<div style="background: #E6E0D1; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<span class="eyebrow">Antes · El grupo de siempre</span>
+<span class="chip" style="background: #fff">Fulbito miércoles · 23</span>
+</div>
+<div style="align-self: flex-start; max-width: 80%; background: #fff; border-radius: 18px 18px 18px 6px; padding: 9px 14px"><div class="mono" style="font-size: 11px; font-weight: 600; color: rgba(14,15,18,0.64)">MARTÍN · 18:02</div><div style="font-size: 15px; margin-top: 1px">¿Quién juega mañana a las 21?</div></div>
+<div style="align-self: flex-start; max-width: 80%; background: #fff; border-radius: 18px 18px 18px 6px; padding: 9px 14px"><div class="mono" style="font-size: 11px; font-weight: 600; color: rgba(14,15,18,0.64)">CARO · 18:40</div><div style="font-size: 15px; margin-top: 1px">yo capaz</div></div>
+<div style="align-self: flex-start; max-width: 80%; background: #fff; border-radius: 18px 18px 18px 6px; padding: 9px 14px"><div class="mono" style="font-size: 11px; font-weight: 600; color: rgba(14,15,18,0.64)">LUCHO · 19:15</div><div style="font-size: 15px; margin-top: 1px">depende de a qué hora salga del laburo</div></div>
+<div style="align-self: flex-start; max-width: 80%; background: #fff; border-radius: 18px 18px 18px 6px; padding: 9px 14px"><div class="mono" style="font-size: 11px; font-weight: 600; color: rgba(14,15,18,0.64)">MARTÍN · 22:47</div><div style="font-size: 15px; margin-top: 1px">Somos 8. ¿Lo bajamos?</div></div>
+<div style="margin-top: auto; padding-top: 18px; border-top: 1px dashed rgba(14,15,18,0.15); display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #0E0F12; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 6 18 18M6 18 18 6"></path></svg></span>Partido cancelado. Otra semana sin jugar.
+</div>
+</div>
+
+<div style="background: #fff; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 0 rgba(14,15,18,0.04), 0 24px 48px -24px rgba(14,15,18,0.25)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<span class="eyebrow" style="color: #0E0F12">Con Juguemos</span>
+<span class="chip mono" style="background: #0E0F12; color: #C6F24E; font-size: 11px">● PÚBLICO EN EL BARRIO</span>
+</div>
+<div style="border-radius: 24px; overflow: hidden; border: 1px solid rgba(14,15,18,0.08)">
+<div style="height: 6px; background: #16A34A"></div>
+<div style="padding: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span class="mono" style="font-size: 12px; font-weight: 600">F5 · INTERMEDIO</span>
+<span class="chip" style="background: rgba(198,242,78,0.45)"><span style="width: 6px; height: 6px; border-radius: 50%; background: #16A34A; display: inline-block"></span>2 libres</span>
+</div>
+<div style="font-size: 24px; font-weight: 700; letter-spacing: -0.025em; margin-top: 10px">Picadito de los miércoles</div>
+<div style="font-size: 14px; color: rgba(14,15,18,0.64); margin-top: 4px">Palermo · 0,8 km · Mañana 21:00</div>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 16px">
+<div style="display: flex">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #FF5A1F; color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #fff">M</span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #7B5BFF; color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; margin-left: -8px">C</span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #16A34A; color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; margin-left: -8px">L</span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #2563EB; color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; margin-left: -8px">J</span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #EFEBE0; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; margin-left: -8px">+4</span>
+</div>
+<span class="mono" style="font-size: 12px; font-weight: 600; color: rgba(14,15,18,0.64)">8/10 confirmados</span>
+</div>
+<div style="height: 6px; border-radius: 999px; background: #EFEBE0; margin-top: 14px; overflow: hidden"><div style="width: 80%; height: 100%; background: #FF5A1F; border-radius: 999px"></div></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: auto">
+<div style="display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.4"><span style="width: 24px; height: 24px; border-radius: 50%; background: #C6F24E; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0E0F12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"></path></svg></span>Ves quién va y cuántos faltan. Sin "yo capaz".</div>
+<div style="display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.4"><span style="width: 24px; height: 24px; border-radius: 50%; background: #C6F24E; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0E0F12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"></path></svg></span>Los lugares libres los ve gente de tu zona, no solo tu grupo.</div>
+<div style="display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.4"><span style="width: 24px; height: 24px; border-radius: 50%; background: #C6F24E; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0E0F12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-11"></path></svg></span>Te llega un aviso cuando alguien se suma o se baja.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MAPA -->
+<section id="mapa" class="sec" style="scroll-margin-top: 88px">
+<div class="wrap">
+<!-- F2 Mapa (interactivo) -->
+<div>
+<div class="map-head" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 28px">
+<div>
+<p class="mono" style="margin: 0 0 18px; font-size: 13px; font-weight: 600; color: #FF5A1F">▸ EL MAPA</p>
+<h3 class="display" style="font-size: clamp(30px, 3vw, 44px); max-width: 640px">Mirá qué se juega <span class="em">a la vuelta.</span></h3>
+</div>
+<p style="font-size: 17px; line-height: 1.5; color: rgba(14,15,18,0.72); margin: 0; max-width: 420px">Cada pin es un partido con su hora y el color de su deporte. Con tu ubicación, o eligiendo tu barrio si preferís no compartirla.</p>
+</div>
+<div class="map-stage rv" style="position: relative; height: 480px; border-radius: 36px; overflow: hidden; background: linear-gradient(135deg, #E8E5DA 0%, #DDD9CC 100%); box-shadow: inset 0 0 0 1px rgba(14,15,18,0.06)">
+<div aria-hidden="true" style="position: absolute; left: 8%; top: 14%; width: 420px; height: 420px; border-radius: 50%; background: rgba(110,197,255,0.15)"></div>
+<div aria-hidden="true" style="position: absolute; right: 6%; bottom: -10%; width: 460px; height: 460px; border-radius: 50%; background: rgba(198,242,78,0.12)"></div>
+<div aria-hidden="true" style="position: absolute; left: -5%; right: -5%; top: 38%; height: 14px; background: rgba(255,255,255,0.75); transform: rotate(-8deg)"></div>
+<div aria-hidden="true" style="position: absolute; left: -5%; right: -5%; top: 72%; height: 9px; background: rgba(255,255,255,0.6); transform: rotate(4deg)"></div>
+<div aria-hidden="true" style="position: absolute; left: 34%; top: -10%; bottom: -10%; width: 12px; background: rgba(255,255,255,0.75); transform: rotate(10deg)"></div>
+<div aria-hidden="true" style="position: absolute; left: 70%; top: -10%; bottom: -10%; width: 8px; background: rgba(255,255,255,0.6); transform: rotate(-6deg)"></div>
+<div aria-hidden="true" style="position: absolute; left: 56%; top: 20%; width: 120px; height: 90px; border-radius: 28px; background: rgba(22,163,74,0.12)"></div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 20px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 4" role="group" aria-label="Filtrar por deporte">
+<div id="mapFilters" style="display: contents"></div>
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 47%; top: 50%; width: 20px; height: 20px; margin: -10px">
+<div class="halo" style="position: absolute; inset: 0; border-radius: 50%; background: rgba(110,197,255,0.5)"></div>
+<div style="position: absolute; inset: 0; border-radius: 50%; background: #6EC5FF; border: 3px solid #fff; box-shadow: 0 4px 10px -2px rgba(14,15,18,0.3)"></div>
+</div>
+
+<div id="pins" style="position: absolute; inset: 0"></div>
+
+<div class="map-card card" style="position: absolute; left: 24px; bottom: 24px; width: 360px; overflow: hidden; z-index: 5">
+<div id="selBar" style="height: 6px; background: #16A34A"></div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span class="mono" style="font-size: 11px; font-weight: 600; color: rgba(14,15,18,0.64)" id="selWhen">HOY · 20:30</span>
+<span class="chip" id="selChip" style="background: rgba(198,242,78,0.45); color: #0E0F12">3 libres</span>
+</div>
+<div style="font-size: 22px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1" id="selTitle">Picadito de los miércoles</div>
+<div style="font-size: 14px; color: rgba(14,15,18,0.64)" id="selMeta">Palermo · 0,8 km · F5 · Intermedio</div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 12px; border-top: 1px dashed rgba(14,15,18,0.12)">
+<span style="font-size: 18px; font-weight: 800; letter-spacing: -0.02em" id="selPrice">$1.200 /persona</span>
+<a class="btn" href="#anotate" style="background: #0E0F12; color: #fff; height: 40px; padding: 0 16px; font-size: 13px">Ver partido</a>
+</div>
+</div>
+</div>
+</div>
+<p class="mono" style="margin: 16px 0 0; font-size: 12px; color: rgba(14,15,18,0.64)">↳ Filtrá por deporte o tocá un pin. Partidos de ejemplo.</p>
+</div>
+</div>
+</section>
+
+<!-- FILA DE TRES -->
+<section id="beneficios" style="padding: 8px 0 24px">
+<div class="wrap">
+<div class="strip rv" style="background: #fff; border-radius: 32px; border: 1px solid rgba(14,15,18,0.06); padding: 36px 0">
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 8px 32px">
+<div style="height: 64px; display: flex; align-items: center" aria-hidden="true">
+<span class="swap">
+<span class="btn swap-a" style="background: #0E0F12; color: #fff; height: 46px; padding: 0 20px; font-size: 15px">Sumarme <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+<span class="btn btn-lime swap-b" style="height: 46px; padding: 0 18px; font-size: 15px; box-shadow: none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0E0F12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"></path></svg>¡Estás dentro!</span>
+</span>
+</div>
+<h3 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05">Sumate con <span class="em">un toque.</span></h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; color: rgba(14,15,18,0.72)">Si hay lugar, entrás. Sin pedir permiso ni esperar que te contesten.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 8px 32px; border-left: 1px solid rgba(14,15,18,0.08); border-right: 1px solid rgba(14,15,18,0.08)">
+<div style="height: 64px; display: flex; align-items: center; gap: 10px" aria-hidden="true">
+<span style="height: 44px; padding: 0 14px; border-radius: 14px; background: #FF5A1F; color: #fff; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center">Los del Jueves</span>
+<span class="vs-pulse" style="width: 40px; height: 40px; border-radius: 50%; background: #FF3D86; color: #fff; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0">VS</span>
+<span class="swap">
+<span class="swap-a" style="height: 44px; padding: 0 14px; border-radius: 14px; border: 1.5px dashed rgba(14,15,18,0.25); font-weight: 800; font-size: 14px; color: rgba(14,15,18,0.55); display: inline-flex; align-items: center">¿Ustedes?</span>
+<span class="swap-b" style="height: 44px; padding: 0 14px; border-radius: 14px; background: #7B5BFF; color: #fff; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center">Club Martes</span>
+</span>
+</div>
+<h3 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05">¿Tienen equipo? <span class="em">Busquen rival.</span></h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; color: rgba(14,15,18,0.72)">Publicás el partido, otros equipos te desafían y elegís contra quién jugar.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 8px 32px">
+<div style="height: 64px; display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em" aria-hidden="true">
+<span style="font-size: 22px">$48.000</span><span class="mono" style="font-size: 14px; color: rgba(14,15,18,0.55)">÷ 10 =</span>
+<span class="split-pop" style="background: #0E0F12; color: #fff; border-radius: 14px; height: 44px; padding: 0 14px; font-size: 22px; display: inline-flex; align-items: center">$4.800</span>
+</div>
+<h3 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05">Cuentas <span class="em">claras.</span></h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; color: rgba(14,15,18,0.72)">Cada partido muestra cuánto pone cada uno. El pago se arregla con el organizador.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PREGUNTAS -->
+<section id="preguntas" class="sec" style="scroll-margin-top: 88px">
+<div class="wrap grid2" style="align-items: start">
+<div>
+<p class="eyebrow" style="margin: 0 0 14px">▸ Preguntas</p>
+<h2 class="display" style="font-size: clamp(32px, 3.8vw, 54px)">Lo que nos <span class="em">preguntan.</span></h2>
+<p style="font-size: 17px; line-height: 1.5; color: rgba(14,15,18,0.72); margin: 22px 0 0; max-width: 400px">Juguemos conecta gente con ganas de jugar. No es una liga, no reserva canchas y no cobra partidos.</p>
+</div>
+<div style="border-top: 1px solid rgba(14,15,18,0.12)">
+<div class="faq-item open" style="border-bottom: 1px solid rgba(14,15,18,0.12)">
+<button class="faq-btn" aria-expanded="true" aria-controls="faq0">¿Cuándo sale?<span class="faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></button>
+<p id="faq0" class="pop" style="margin: 0; padding: 0 56px 24px 0; font-size: 17px; line-height: 1.55; color: rgba(14,15,18,0.72)">Estamos terminando la primera versión. Anotate en la lista y te avisamos apenas esté disponible.</p>
+</div>
+<div class="faq-item" style="border-bottom: 1px solid rgba(14,15,18,0.12)">
+<button class="faq-btn" aria-expanded="false" aria-controls="faq1">¿Se paga dentro de la app?<span class="faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></button>
+<p id="faq1" class="pop" style="margin: 0; padding: 0 56px 24px 0; font-size: 17px; line-height: 1.55; color: rgba(14,15,18,0.72)" hidden>No. Juguemos te muestra cuánto pone cada uno según lo que sale la cancha, pero el pago se arregla con el organizador, por fuera de la app.</p>
+</div>
+<div class="faq-item" style="border-bottom: 1px solid rgba(14,15,18,0.12)">
+<button class="faq-btn" aria-expanded="false" aria-controls="faq2">¿Reservan canchas?<span class="faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></button>
+<p id="faq2" class="pop" style="margin: 0; padding: 0 56px 24px 0; font-size: 17px; line-height: 1.55; color: rgba(14,15,18,0.72)" hidden>No. El que organiza ya tiene su cancha; Juguemos sirve para conseguir la gente o el rival que falta.</p>
+</div>
+<div class="faq-item" style="border-bottom: 1px solid rgba(14,15,18,0.12)">
+<button class="faq-btn" aria-expanded="false" aria-controls="faq3">¿Necesito cuenta?<span class="faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></button>
+<p id="faq3" class="pop" style="margin: 0; padding: 0 56px 24px 0; font-size: 17px; line-height: 1.55; color: rgba(14,15,18,0.72)" hidden>Para mirar partidos en la lista y en el mapa, no. Para sumarte, publicar o chatear, sí: entrás con Google o con tu email.</p>
+</div>
+<div class="faq-item" style="border-bottom: 1px solid rgba(14,15,18,0.12)">
+<button class="faq-btn" aria-expanded="false" aria-controls="faq4">¿Dónde la uso?<span class="faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></button>
+<p id="faq4" class="pop" style="margin: 0; padding: 0 56px 24px 0; font-size: 17px; line-height: 1.55; color: rgba(14,15,18,0.72)" hidden>En Android, en iPhone y desde el navegador de tu computadora.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CIERRE: LA APP + LISTA DE ESPERA + FOOTER -->
+<section id="anotate" style="background: #0E0F12; color: #fff; position: relative; overflow: hidden; padding: 96px 0 0; scroll-margin-top: 88px">
+<div class="closing-circle" aria-hidden="true" style="position: absolute; right: -180px; top: 60px; width: 640px; height: 640px; border-radius: 50%; background: #FF5A1F; opacity: 0.95"></div>
+<div class="wrap" style="position: relative">
+<div class="cta-grid" style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 56px; align-items: center">
+<div>
+<p class="eyebrow" style="margin: 0 0 16px; color: #C6F24E">▸ La app · Lista de espera</p>
+<h2 class="display" style="font-size: clamp(38px, 4.6vw, 68px); color: #fff">El próximo partido lo armás <span class="em">vos.</span></h2>
+<p style="font-size: 17px; line-height: 1.5; color: rgba(255,255,255,0.72); margin: 18px 0 28px; max-width: 460px">Para Android, iPhone y el navegador. Estamos terminando la primera versión: anotate y te avisamos apenas salga. Si organizás partidos, queremos que seas de los primeros.</p>
+<div style="max-width: 480px">
+<div style="background: #1B1D22; border-radius: 32px; padding: 28px; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6)">
+<form id="waitlist" style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15">Enterate primero cuando salga.</p>
+<div>
+<label for="jg-email" class="mono" style="display: block; font-size: 12px; letter-spacing: 0.06em; color: rgba(255,255,255,0.65); margin-bottom: 10px">TU EMAIL</label>
+<input id="jg-email" class="field" type="email" required="" autocomplete="email" placeholder="vos@email.com" name="email">
+</div>
+<button type="submit" class="btn btn-cta" style="width: 100%; justify-content: space-between">Anotarme<span class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+<p class="mono" style="margin: 0; font-size: 11px; line-height: 1.5; color: rgba(255,255,255,0.55)">Te escribimos solo para avisarte cuando salga la app y contarte novedades. Nada de spam.</p>
+</form>
+<div id="thanksBox" class="pop" role="status" hidden style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 12px 4px">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #C6F24E; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E0F12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"></path></svg></span>
+<div style="font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">¡Estás dentro!</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,0.72)" id="thanksText"></p>
+<button type="button" id="resetBtn" style="background: none; border: 0; padding: 4px 0; font-family: inherit; font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.65); text-decoration: underline; cursor: pointer">Anotar otro email</button>
+</div>
+</div>
+</div>
+</div>
+<div class="closing-phones" role="img" aria-label="Pantallas de la app: detalle de un partido, chat del partido y perfil" style="position: relative; height: 600px">
+<div class="cp-side" style="position: absolute; left: 0; top: 70px; z-index: 1">
+<div class="phone" role="img" aria-label="Detalle de un partido de fútbol con información y botón Sumarme" style="box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08)">
+<div class="screen">
+<div style="background: #16A34A; height: 230px; padding: 50px 18px 18px; position: relative; color: #fff; overflow: hidden">
+<div style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), transparent 60%)"></div>
+<div style="position: relative; display: flex; justify-content: space-between">
+<span style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg></span>
+<span style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M8.5 10.5 15.5 7M8.5 13.5 15.5 17"></path></svg></span>
+</div>
+<div class="mono" style="position: relative; font-size: 10px; letter-spacing: 0.08em; margin-top: 30px">F5 · INTERMEDIO</div>
+<div style="position: relative; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-top: 6px">Picadito de los miércoles</div>
+</div>
+<div style="padding: 14px 16px; color: #0E0F12">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px">
+<div style="background: #fff; border-radius: 14px; padding: 10px"><div class="mono" style="font-size: 9px; color: rgba(14,15,18,0.64)">CUÁNDO</div><div style="font-size: 14px; font-weight: 700">Hoy 20:30</div></div>
+<div style="background: #fff; border-radius: 14px; padding: 10px"><div class="mono" style="font-size: 9px; color: rgba(14,15,18,0.64)">DISTANCIA</div><div style="font-size: 14px; font-weight: 700">0,8 km</div></div>
+<div style="background: #fff; border-radius: 14px; padding: 10px"><div class="mono" style="font-size: 9px; color: rgba(14,15,18,0.64)">DURACIÓN</div><div style="font-size: 14px; font-weight: 700">60 min</div></div>
+<div style="background: #fff; border-radius: 14px; padding: 10px"><div class="mono" style="font-size: 9px; color: rgba(14,15,18,0.64)">JUGADORES</div><div style="font-size: 14px; font-weight: 700">7 de 10</div></div>
+</div>
+<div style="background: #fff; border-radius: 14px; padding: 10px; margin-top: 8px; display: flex; align-items: center; gap: 10px">
+<span style="width: 32px; height: 32px; border-radius: 50%; background: #FF5A1F; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">RM</span>
+<div><div class="mono" style="font-size: 9px; color: rgba(14,15,18,0.64)">ORGANIZA</div><div style="font-size: 13px; font-weight: 700">Ricky M.</div></div>
+</div>
+<div style="background: #EFEBE0; border-radius: 14px; padding: 10px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center">
+<div class="mono" style="font-size: 9px; color: rgba(14,15,18,0.64)">SPLIT DE CANCHA</div><div style="font-size: 16px; font-weight: 800">$1.200<span style="font-size: 10px; color: rgba(14,15,18,0.64)"> c/u</span></div>
+</div>
+</div>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 14px; height: 54px; border-radius: 999px; background: #FF5A1F; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 22px; font-weight: 800; font-size: 16px; box-shadow: 0 12px 28px -8px rgba(255,90,31,0.5)">Sumarme<span style="width: 42px; height: 42px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+</div>
+</div>
+</div>
+<div class="cp-side" style="position: absolute; right: 0; top: 110px; z-index: 1">
+<div class="phone" role="img" aria-label="Perfil con barrio, deportes, nivel y partidos jugados" style="box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08)">
+<div class="screen" style="color: #0E0F12">
+<div style="background: #0E0F12; color: #fff; padding: 52px 18px 22px; position: relative; overflow: hidden">
+<div style="position: absolute; right: -60px; top: -40px; width: 200px; height: 200px; border-radius: 50%; background: #FF5A1F; opacity: 0.18"></div>
+<div style="position: relative; display: flex; align-items: center; gap: 14px">
+<span style="width: 64px; height: 64px; border-radius: 50%; background: #7B5BFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; border: 3px solid #0E0F12; box-shadow: 0 0 0 2px #C6F24E">TG</span>
+<div><div style="font-size: 24px; font-weight: 800; letter-spacing: -0.03em">Tomás G.</div><div class="mono" style="font-size: 10px; color: rgba(255,255,255,0.65); margin-top: 2px">● PALERMO</div></div>
+</div>
+<div style="position: relative; display: flex; justify-content: space-between; align-items: center; margin-top: 18px; background: #1B1D22; border-radius: 16px; padding: 12px 14px">
+<span class="mono" style="font-size: 10px; color: #C6F24E; letter-spacing: 0.06em">PARTIDOS JUGADOS</span><span style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em">12</span>
+</div>
+</div>
+<div style="padding: 16px">
+<div class="mono" style="font-size: 10px; letter-spacing: 0.08em; color: rgba(14,15,18,0.64)">MIS DEPORTES</div>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px">
+<div style="background: #fff; border-radius: 16px; padding: 12px; display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 10px; background: #16A34A"></span><span style="flex: 1; font-weight: 700; font-size: 14px">Fútbol</span><span class="mono" style="font-size: 10px; font-weight: 600; background: #EFEBE0; padding: 4px 8px; border-radius: 999px">INTERMEDIO</span></div>
+<div style="background: #fff; border-radius: 16px; padding: 12px; display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 10px; background: #2563EB"></span><span style="flex: 1; font-weight: 700; font-size: 14px">Pádel</span><span class="mono" style="font-size: 10px; font-weight: 600; background: #EFEBE0; padding: 4px 8px; border-radius: 999px">PRINCIPIANTE</span></div>
+<div style="background: #fff; border-radius: 16px; padding: 12px; display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 10px; background: #DC2626"></span><span style="flex: 1; font-weight: 700; font-size: 14px">Running</span><span class="mono" style="font-size: 10px; font-weight: 600; background: #EFEBE0; padding: 4px 8px; border-radius: 999px">AVANZADO</span></div>
+</div>
+</div>
+<div class="tabbar">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 12 3l9 9"></path><path d="M5 10v10h14V10"></path></svg>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path></svg>
+<span style="width: 44px; height: 44px; border-radius: 50%; background: #FF5A1F; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6A8 8 0 1 1 21 12z"></path></svg>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+</div>
+</div>
+</div>
+</div>
+<div class="cp-mid" style="position: absolute; left: 50%; margin-left: -117px; top: 0; z-index: 2">
+<div class="phone" role="img" aria-label="Chat del partido con la ubicación de la cancha fijada" style="box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08)">
+<div class="screen" style="color: #0E0F12">
+<div style="padding: 48px 14px 12px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(14,15,18,0.08); background: #fff">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E0F12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg>
+<span style="width: 36px; height: 36px; border-radius: 12px; background: #16A34A; flex-shrink: 0"></span>
+<div><div style="font-size: 14px; font-weight: 700">Picadito de los miércoles</div><div class="mono" style="font-size: 10px; color: rgba(14,15,18,0.64)">8 JUGADORES · HOY 20:30</div></div>
+</div>
+<div style="margin: 12px; background: #0E0F12; color: #fff; border-radius: 16px; padding: 10px 12px; display: flex; align-items: center; gap: 10px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C6F24E" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-7.5-7-12a7 7 0 1 1 14 0c0 4.5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
+<div style="flex: 1"><div style="font-size: 12px; font-weight: 700">Cancha sintética</div><div style="font-size: 10px; color: rgba(255,255,255,0.65)">Palermo · fijado</div></div>
+<span style="background: #C6F24E; color: #0E0F12; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 999px">Ir</span>
+</div>
+<div style="padding: 4px 12px; display: flex; flex-direction: column; gap: 8px">
+<div class="mono" style="align-self: center; font-size: 9px; color: rgba(14,15,18,0.55)">HOY</div>
+<div style="align-self: flex-start; max-width: 80%"><div class="mono" style="font-size: 9px; color: rgba(14,15,18,0.64); margin: 0 0 3px 6px">CARO</div><div style="background: #fff; border-radius: 16px 16px 16px 6px; padding: 9px 12px; font-size: 13px">¿Alguien lleva pelota?</div></div>
+<div style="align-self: flex-end; max-width: 80%; background: #FF5A1F; color: #fff; border-radius: 16px 16px 6px 16px; padding: 9px 12px; font-size: 13px; font-weight: 500">Llevo yo. Llego 20:20.</div>
+<div style="align-self: flex-start; max-width: 80%"><div class="mono" style="font-size: 9px; color: rgba(14,15,18,0.64); margin: 0 0 3px 6px">LUCHO</div><div style="background: #fff; border-radius: 16px 16px 16px 6px; padding: 9px 12px; font-size: 13px">Voy con pechera clara</div></div>
+<div style="align-self: flex-start; max-width: 80%"><div class="mono" style="font-size: 9px; color: rgba(14,15,18,0.64); margin: 0 0 3px 6px">MARTÍN</div><div style="background: #fff; border-radius: 16px 16px 16px 6px; padding: 9px 12px; font-size: 13px">Dale, yo oscura</div></div>
+</div>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 14px; display: flex; gap: 8px; align-items: center">
+<div style="flex: 1; height: 46px; border-radius: 999px; background: #fff; display: flex; align-items: center; padding: 0 16px; font-size: 13px; color: rgba(14,15,18,0.55)">Escribí un mensaje</div>
+<span style="width: 46px; height: 46px; border-radius: 50%; background: #FF5A1F; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"></path></svg></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<footer style="margin-top: 96px; border-top: 1px solid rgba(255,255,255,0.1); padding: 48px 0 32px; position: relative">
+<div class="footer-grid" style="display: grid; grid-template-columns: minmax(0,2fr) repeat(2, minmax(0,1fr)); gap: 40px; align-items: start">
+<div>
+<a href="#top" aria-label="Juguemos, volver arriba" style="display: inline-flex; align-items: center; text-decoration: none; color: #fff; font-weight: 800; font-size: clamp(56px, 8vw, 112px); letter-spacing: -0.055em; line-height: 0.9">juguem<span class="nbs" aria-hidden="true" style="width: 0.68em; height: 0.68em; margin: 0 0.03em; transform: translateY(0.06em)"><span class="nb" data-on="true"><svg width="80" height="80" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke="#0E0F12" stroke-width="7"></circle><polygon points="50.0,31.0 68.1,44.1 61.2,65.4 38.8,65.4 31.9,44.1" fill="#0E0F12"></polygon></svg></span><span class="nb" data-on="false"><svg width="80" height="80" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#E8F04A"></circle><path d="M12 24 C44 36 44 64 12 76" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"></path></svg></span><span class="nb" data-on="false"><svg width="80" height="80" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#C9F03C"></circle><path d="M12 24 C42 36 42 64 12 76 M88 24 C58 36 58 64 88 76" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"></path></svg></span><span class="nb" data-on="false"><svg width="80" height="80" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#F38A2A"></circle><path d="M50 3 V97 M3 50 H97 M20 12 C38 32 38 68 20 88 M80 12 C62 32 62 68 80 88" fill="none" stroke="#2A1608" stroke-width="6"></path></svg></span><span class="nb" data-on="false"><svg width="80" height="80" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke="#0E0F12" stroke-width="7"></circle><path d="M50 50 C50 30 60 16 78 10 A44 44 0 0 1 93 36 C78 34 64 40 50 50 Z" fill="#2563EB"></path><path d="M50 50 C34 60 18 60 7 54 A44 44 0 0 0 14 76 C30 76 42 64 50 50 Z" fill="#FFD23F"></path></svg></span><span class="nb" data-on="false"><svg width="80" height="80" viewBox="0 0 100 100" aria-hidden="true"><rect x="42" y="0" width="16" height="12" rx="4" fill="#0E0F12"></rect><circle cx="50" cy="56" r="38" fill="#FFFFFF" stroke="#0E0F12" stroke-width="9"></circle><path d="M50 56 L64 40" stroke="#DC2626" stroke-width="8" stroke-linecap="round"></path></svg></span></span>s</a>
+<p style="font-size: 16px; line-height: 1.5; color: rgba(255,255,255,0.72); margin: 18px 0 0; max-width: 360px">Tenés ganas. <span style="font-weight: 700; color: #fff">Conseguite con quién.</span> Pickup deportivo cerca tuyo.</p>
+</div>
+<div>
+<p class="eyebrow" style="margin: 0 0 16px; color: rgba(255,255,255,0.55)">Producto</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a class="flink" href="#producto">Deportes</a>
+<a class="flink" href="#problema">Por qué</a>
+<a class="flink" href="#mapa">Mapa</a>
+<a class="flink" href="#preguntas">Preguntas</a>
+</div>
+</div>
+<div>
+<p class="eyebrow" style="margin: 0 0 16px; color: rgba(255,255,255,0.55)">Contacto</p>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.72)">
+<a class="flink" href="#anotate">Lista de espera</a>
+<span>[EMAIL DE CONTACTO]</span>
+<span>[INSTAGRAM]</span>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1)">
+<span class="mono" style="font-size: 12px; color: rgba(255,255,255,0.55)">© 2026 Juguemos</span>
+<span class="mono" style="font-size: 12px; color: rgba(255,255,255,0.55)">[TÉRMINOS] · [PRIVACIDAD]</span>
+</div>
+</footer>
+</div>
+</section>
+</div>
+<script>
+(function () {
+  // Logo: la "o" va rotando entre los seis deportes
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var nbi = 0;
+    setInterval(function () {
+      nbi = (nbi + 1) % 6;
+      document.querySelectorAll('.nbs').forEach(function (st) {
+        st.querySelectorAll('.nb').forEach(function (b, k) { b.setAttribute('data-on', k === nbi ? 'true' : 'false'); });
+      });
+    }, 2400);
+  }
+
+  // Menú móvil
+  var menuBtn = document.getElementById('menuBtn');
+  var menu = document.getElementById('mobileMenu');
+  function setMenu(open) { menu.hidden = !open; menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+  document.querySelectorAll('[data-close]').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+
+  // Mapa
+  var SP = {
+    futbol: ['Fútbol', '#16A34A'], padel: ['Pádel', '#2563EB'], tenis: ['Tenis', '#EAB308'],
+    basquet: ['Básquet', '#EA580C'], voleibol: ['Vóley', '#9333EA'], running: ['Running', '#DC2626']
+  };
+  var PINS = [
+    { id: 'p1', sport: 'futbol', x: 30, y: 42, time: '20:30', when: 'HOY · 20:30', title: 'Picadito de los miércoles', meta: 'Palermo · 0,8 km · F5 · Intermedio', chip: '3 libres', price: '$1.200 /persona' },
+    { id: 'p2', sport: 'padel', x: 70, y: 30, time: '19:00', when: 'HOY · 19:00', title: 'Pádel mixto, falta uno', meta: 'Belgrano · 2,3 km · 2v2 · Avanzado', chip: '1 libre', price: '$2.000 /persona' },
+    { id: 'p3', sport: 'basquet', x: 58, y: 62, time: '18:30', when: 'MAÑANA · 18:30', title: 'Básquet 3v3 al aire libre', meta: 'Recoleta · 1,5 km · 3v3 · Principiante', chip: '2 libres', price: 'Gratis' },
+    { id: 'p4', sport: 'tenis', x: 16, y: 30, time: '08:00', when: 'SÁB · 08:00', title: 'Tenis singles', meta: 'Palermo · 1,1 km · 1v1 · Intermedio', chip: '1 libre', price: '$3.250 /persona' },
+    { id: 'p5', sport: 'futbol', x: 82, y: 58, time: '21:00', when: 'VIE · 21:00', title: 'F7: buscamos rival', meta: 'Caballito · 3,4 km · F7 · Intermedio', chip: 'Buscan rival', rival: true, price: '$3.000 /persona' },
+    { id: 'p6', sport: 'voleibol', x: 44, y: 26, time: '19:30', when: 'HOY · 19:30', title: 'Vóley mixto en la plaza', meta: 'Núñez · 2,8 km · 3v3 · Principiante', chip: '2 libres', price: 'Gratis' },
+    { id: 'p7', sport: 'running', x: 64, y: 84, time: '07:00', when: 'DOM · 07:00', title: 'Corrida por los lagos', meta: 'Palermo · 1,9 km · Grupal · Todos', chip: 'Grupo abierto', price: 'Gratis' }
+  ];
+  var state = { sport: 'all', pin: 'p1', touched: false };
+  var filtersEl = document.getElementById('mapFilters');
+  var pinsEl = document.getElementById('pins');
+  var $ = function (id) { return document.getElementById(id); };
+
+  function render(animate) {
+    var visible = PINS.filter(function (p) { return state.sport === 'all' || p.sport === state.sport; });
+    var sel = visible.filter(function (p) { return p.id === state.pin; })[0] || visible[0];
+    filtersEl.innerHTML = '';
+    ['all'].concat(Object.keys(SP)).forEach(function (k) {
+      var b = document.createElement('button');
+      b.className = 'pill-btn map-filter';
+      b.setAttribute('aria-pressed', state.sport === k ? 'true' : 'false');
+      var dot = document.createElement('span'); dot.className = 'dot';
+      dot.style.background = k === 'all' ? (state.sport === 'all' ? '#FF5A1F' : '#0E0F12') : SP[k][1];
+      b.appendChild(dot); b.appendChild(document.createTextNode(k === 'all' ? 'Todos' : SP[k][0]));
+      b.addEventListener('click', function () {
+        var first = PINS.filter(function (p) { return k === 'all' || p.sport === k; })[0];
+        state.sport = k; state.pin = first.id; state.touched = true; render(true);
+      });
+      filtersEl.appendChild(b);
+    });
+    pinsEl.innerHTML = '';
+    visible.forEach(function (p) {
+      var b = document.createElement('button');
+      b.className = 'pill-btn pin' + (p.id === sel.id ? ' on' : '') + (animate ? ' pin-drop' : '');
+      if (animate) b.style.animationDelay = (200 + visible.indexOf(p) * 90) + 'ms';
+      b.style.left = p.x + '%'; b.style.top = p.y + '%';
+      b.style.background = SP[p.sport][1];
+      b.setAttribute('aria-label', SP[p.sport][0] + ', ' + p.title + ', ' + p.when);
+      b.textContent = p.time;
+      var tail = document.createElement('span'); tail.className = 'tail'; tail.style.color = SP[p.sport][1];
+      b.appendChild(tail);
+      b.addEventListener('click', function () { state.pin = p.id; state.touched = true; render(false); });
+      pinsEl.appendChild(b);
+    });
+    $('selBar').style.background = SP[sel.sport][1];
+    $('selWhen').textContent = sel.when;
+    $('selTitle').textContent = sel.title;
+    $('selMeta').textContent = sel.meta;
+    $('selPrice').textContent = sel.price;
+    var chip = $('selChip');
+    chip.textContent = sel.chip;
+    chip.style.background = sel.rival ? '#FF3D86' : 'rgba(198,242,78,0.45)';
+    chip.style.color = sel.rival ? '#FFFFFF' : '#0E0F12';
+  }
+  render(true);
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced) {
+    var order = ['p1', 'p6', 'p2', 'p5', 'p3', 'p7', 'p4'];
+    setInterval(function () {
+      if (state.touched || state.sport !== 'all' || document.hidden) return;
+      state.pin = order[(order.indexOf(state.pin) + 1) % order.length];
+      render(false);
+    }, 3200);
+  }
+
+  // Preguntas
+  document.querySelectorAll('.faq-item').forEach(function (item) {
+    item.querySelector('.faq-btn').addEventListener('click', function () {
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function (o) {
+        o.classList.remove('open'); o.querySelector('.faq-btn').setAttribute('aria-expanded', 'false'); o.querySelector('p').hidden = true;
+      });
+      if (!wasOpen) { item.classList.add('open'); this.setAttribute('aria-expanded', 'true'); item.querySelector('p').hidden = false; }
+    });
+  });
+
+  // Lista de espera
+  // Para guardar los emails, definí WAITLIST_ENDPOINT (por ejemplo una función de Vercel, Formspree o Supabase).
+  var WAITLIST_ENDPOINT = '';
+  var form = $('waitlist'), box = $('thanksBox');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = form.email.value;
+    var done = function () { $('thanksText').textContent = 'Te avisamos apenas salga la app y te vamos contando las novedades.'; form.hidden = true; box.hidden = false; };
+    if (!WAITLIST_ENDPOINT) { done(); return; }
+    fetch(WAITLIST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
+      .then(done).catch(done);
+  });
+  $('resetBtn').addEventListener('click', function () { form.reset(); form.hidden = false; box.hidden = true; });
+})();
+
+</script>
+</body>
+</html>
