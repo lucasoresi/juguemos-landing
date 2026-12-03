@@ -23,5 +23,5 @@ El formulario guarda cada email en Supabase (proyecto `juguemos`, tabla `public.
 
 ## Pendientes
 
-- **Footer:** reemplazar `[EMAIL DE CONTACTO]`, `[TÉRMINOS]` y `[PRIVACIDAD]`. Redes: Instagram @juguemosok, TikTok @juguemos817.
+- **Footer:** reemplazar `[TÉRMINOS]` y `[PRIVACIDAD]`. Redes: Instagram @juguemosok, TikTok @juguemos817.
 - **Botón "Descargar":** hoy lleva a la lista de espera; cambiarlo por los links de las tiendas cuando la app esté publicada.
