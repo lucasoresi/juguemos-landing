@@ -95,6 +95,12 @@ a{color:#0E0F12}a:hover{color:#FF5A1F}
 @media (min-width:1101px) and (max-height:880px){.jg{zoom:.78}}
 @media (min-width:1101px) and (max-height:780px){.jg{zoom:.7}}
 @media (min-width:1101px) and (max-height:690px){.jg{zoom:.62}}
+.mmenu{animation:mfade .25s ease both}
+@keyframes mfade{from{opacity:0}to{opacity:1}}
+.mlinks .mlink{animation:mslide .35s cubic-bezier(.2,.9,.3,1.1) both}
+.mlinks .mlink:nth-child(2){animation-delay:.04s}.mlinks .mlink:nth-child(3){animation-delay:.08s}.mlinks .mlink:nth-child(4){animation-delay:.12s}.mlinks .mlink:nth-child(5){animation-delay:.16s}
+@keyframes mslide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mlink:active{opacity:.7}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.85);opacity:.5}}
@@ -108,6 +114,7 @@ a{color:#0E0F12}a:hover{color:#FF5A1F}
 @media (max-width:1100px){
 .navlinks{display:none !important}
 .menu-btn{display:inline-flex !important}
+.nav-dl{display:none !important}
 .navpill{width:100%}
 .hero-grid{grid-template-columns:minmax(0,1fr) !important;gap:56px !important}
 .hero-visual{max-width:600px;width:100%;margin:0 auto}
@@ -189,21 +196,30 @@ a{color:#0E0F12}a:hover{color:#FF5A1F}
 <a class="navlink" href="#preguntas">Preguntas</a>
 </nav>
 <div style="display: flex; align-items: center; gap: 6px; margin-left: auto; padding-left: 6px">
-<a class="btn btn-dark" href="#anotate">Descargar</a>
-<button class="menu-btn pill-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" style="display: none; width: 44px; height: 44px; align-items: center; justify-content: center; background: #EFEBE0; color: #0E0F12">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+<a class="btn btn-dark nav-dl" href="#anotate">Descargar</a>
+<button class="menu-btn pill-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" style="display: none; width: 44px; height: 44px; align-items: center; justify-content: center; background: #0E0F12; color: #fff">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h9"></path></svg>
 </button>
 </div>
 </div>
 </div>
-<div id="mobileMenu" class="wrap pop" style="margin-top: 8px" hidden>
-<nav aria-label="Menú móvil" style="background: #fff; border-radius: 24px; padding: 8px; display: flex; flex-direction: column; border: 1px solid rgba(14,15,18,0.08); box-shadow: 0 20px 40px -20px rgba(14,15,18,0.3)">
-<a class="navlink" href="#producto" data-close style="font-size: 20px; font-weight: 700; padding: 12px 8px; border-radius: 14px">Deportes</a>
-<a class="navlink" href="#problema" data-close style="font-size: 20px; font-weight: 700; padding: 12px 8px; border-radius: 14px">Por qué</a>
-<a class="navlink" href="#mapa" data-close style="font-size: 20px; font-weight: 700; padding: 12px 8px; border-radius: 14px">Mapa</a>
-<a class="navlink" href="#anotate" data-close style="font-size: 20px; font-weight: 700; padding: 12px 8px; border-radius: 14px">La app</a>
-<a class="navlink" href="#preguntas" data-close style="font-size: 20px; font-weight: 700; padding: 12px 8px; border-radius: 14px">Preguntas</a>
+<div id="mobileMenu" hidden class="mmenu" role="dialog" aria-modal="true" aria-label="Menú" style="position: fixed; inset: 0; z-index: 100; background: #0E0F12; color: #fff; display: flex; flex-direction: column; padding: 14px 20px 28px; overflow-y: auto">
+<div aria-hidden="true" style="position: absolute; right: -110px; top: -110px; width: 250px; height: 250px; border-radius: 50%; background: #FF5A1F; opacity: 0.95; pointer-events: none"></div>
+<div style="display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 6px 0 16px; position: relative">
+<span style="font-weight: 800; font-size: 22px; letter-spacing: -0.045em; display: inline-flex; align-items: center">juguem<span class="nbs" aria-hidden="true" style="width: 16px; height: 16px; margin: 0 1px; transform: translateY(1px)"><span class="nb" data-on="true"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke="#0E0F12" stroke-width="7"></circle><polygon points="50.0,31.0 68.1,44.1 61.2,65.4 38.8,65.4 31.9,44.1" fill="#0E0F12"></polygon></svg></span><span class="nb" data-on="false"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#E8F04A"></circle><path d="M12 24 C44 36 44 64 12 76" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"></path></svg></span><span class="nb" data-on="false"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#C9F03C"></circle><path d="M12 24 C42 36 42 64 12 76 M88 24 C58 36 58 64 88 76" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"></path></svg></span><span class="nb" data-on="false"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#F38A2A"></circle><path d="M50 3 V97 M3 50 H97 M20 12 C38 32 38 68 20 88 M80 12 C62 32 62 68 80 88" fill="none" stroke="#2A1608" stroke-width="6"></path></svg></span><span class="nb" data-on="false"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke="#0E0F12" stroke-width="7"></circle><path d="M50 50 C50 30 60 16 78 10 A44 44 0 0 1 93 36 C78 34 64 40 50 50 Z" fill="#2563EB"></path><path d="M50 50 C34 60 18 60 7 54 A44 44 0 0 0 14 76 C30 76 42 64 50 50 Z" fill="#FFD23F"></path></svg></span><span class="nb" data-on="false"><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><rect x="42" y="0" width="16" height="12" rx="4" fill="#0E0F12"></rect><circle cx="50" cy="56" r="38" fill="#FFFFFF" stroke="#0E0F12" stroke-width="9"></circle><path d="M50 56 L64 40" stroke="#DC2626" stroke-width="8" stroke-linecap="round"></path></svg></span></span>s</span>
+<button class="pill-btn" data-close aria-label="Cerrar menú" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: #fff; color: #0E0F12"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6 18 18M6 18 18 6"></path></svg></button>
+</div>
+<nav aria-label="Menú móvil" class="mlinks" style="margin-top: 32px; position: relative">
+<a href="#producto" data-close class="mlink" style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); text-decoration: none; color: #fff"><span class="mono" style="font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5); width: 22px">01</span><span style="flex: 1; font-size: 38px; font-weight: 800; letter-spacing: -0.04em; line-height: 1">Deportes</span><span style="width: 12px; height: 12px; border-radius: 50%; background: #16A34A"></span></a>
+<a href="#problema" data-close class="mlink" style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); text-decoration: none; color: #fff"><span class="mono" style="font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5); width: 22px">02</span><span style="flex: 1; font-size: 38px; font-weight: 800; letter-spacing: -0.04em; line-height: 1">Por qué</span><span style="width: 12px; height: 12px; border-radius: 50%; background: #2563EB"></span></a>
+<a href="#mapa" data-close class="mlink" style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); text-decoration: none; color: #fff"><span class="mono" style="font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5); width: 22px">03</span><span style="flex: 1; font-size: 38px; font-weight: 800; letter-spacing: -0.04em; line-height: 1">Mapa</span><span style="width: 12px; height: 12px; border-radius: 50%; background: #EAB308"></span></a>
+<a href="#anotate" data-close class="mlink" style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); text-decoration: none; color: #fff"><span class="mono" style="font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5); width: 22px">04</span><span style="flex: 1; font-size: 38px; font-weight: 800; letter-spacing: -0.04em; line-height: 1">La app</span><span style="width: 12px; height: 12px; border-radius: 50%; background: #EA580C"></span></a>
+<a href="#preguntas" data-close class="mlink" style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); text-decoration: none; color: #fff"><span class="mono" style="font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5); width: 22px">05</span><span style="flex: 1; font-size: 38px; font-weight: 800; letter-spacing: -0.04em; line-height: 1">Preguntas</span><span style="width: 12px; height: 12px; border-radius: 50%; background: #9333EA"></span></a>
 </nav>
+<div style="margin-top: auto; padding-top: 32px; position: relative">
+<a class="btn btn-cta" href="#anotate" data-close style="width: 100%; justify-content: space-between">Descargar<span class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+<p class="mono" style="margin: 14px 0 0; font-size: 11px; letter-spacing: 0.06em; color: rgba(255,255,255,0.6); text-align: center">PRÓXIMAMENTE · ANDROID · IPHONE · WEB</p>
+</div>
 </div>
 </header>
 
@@ -573,8 +589,9 @@ a{color:#0E0F12}a:hover{color:#FF5A1F}
 <p style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15">Enterate primero cuando salga.</p>
 <div>
 <label for="jg-email" class="mono" style="display: block; font-size: 12px; letter-spacing: 0.06em; color: rgba(255,255,255,0.65); margin-bottom: 10px">TU EMAIL</label>
-<input id="jg-email" class="field" type="email" required="" autocomplete="email" placeholder="vos@email.com" name="email">
+<input id="jg-email" class="field" type="email" required="" autocomplete="email" placeholder="vos@email.com" name="email" maxlength="254">
 </div>
+<p id="formError" role="alert" hidden style="margin: -4px 0 0; font-size: 14px; color: #FF8A3D"></p>
 <button type="submit" class="btn btn-cta" style="width: 100%; justify-content: space-between">Anotarme<span class="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
 <p class="mono" style="margin: 0; font-size: 11px; line-height: 1.5; color: rgba(255,255,255,0.55)">Te escribimos solo para avisarte cuando salga la app y contarte novedades. Nada de spam.</p>
 </form>
@@ -728,7 +745,8 @@ a{color:#0E0F12}a:hover{color:#FF5A1F}
   // Menú móvil
   var menuBtn = document.getElementById('menuBtn');
   var menu = document.getElementById('mobileMenu');
-  function setMenu(open) { menu.hidden = !open; menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  function setMenu(open) { menu.hidden = !open; menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); document.body.style.overflow = open ? 'hidden' : ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
   menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
   document.querySelectorAll('[data-close]').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
@@ -814,17 +832,33 @@ a{color:#0E0F12}a:hover{color:#FF5A1F}
     });
   });
 
-  // Lista de espera
-  // Para guardar los emails, definí WAITLIST_ENDPOINT (por ejemplo una función de Vercel, Formspree o Supabase).
-  var WAITLIST_ENDPOINT = '';
-  var form = $('waitlist'), box = $('thanksBox');
+  // Lista de espera: guarda el email en Supabase (tabla lista_espera, solo permite insertar)
+  var SUPABASE_URL = 'https://sobehfihxgzwalzqvtnw.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_Bl5wd5yt2w0a3z6HzBXxcA_fuHynZ4o';
+  var form = $('waitlist'), box = $('thanksBox'), err = $('formError');
+  var submitBtn = form.querySelector('button[type=submit]');
+  function showError(msg) { err.textContent = msg; err.hidden = false; }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var email = form.email.value;
-    var done = function () { $('thanksText').textContent = 'Te avisamos apenas salga la app y te vamos contando las novedades.'; form.hidden = true; box.hidden = false; };
-    if (!WAITLIST_ENDPOINT) { done(); return; }
-    fetch(WAITLIST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
-      .then(done).catch(done);
+    var email = form.email.value.trim();
+    err.hidden = true;
+    submitBtn.disabled = true; submitBtn.style.opacity = '0.7';
+    fetch(SUPABASE_URL + '/rest/v1/lista_espera', {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ email: email })
+    }).then(function (r) {
+      if (r.ok || r.status === 409) { // 409: ya estaba anotado, para el usuario es lo mismo
+        $('thanksText').textContent = 'Te avisamos apenas salga la app y te vamos contando las novedades.';
+        form.hidden = true; box.hidden = false;
+      } else if (r.status === 400) {
+        showError('Revisá el email: parece que tiene un error.');
+      } else {
+        showError('No pudimos guardar tu email. Probá de nuevo en un rato.');
+      }
+    }).catch(function () {
+      showError('No hay conexión. Probá de nuevo.');
+    }).then(function () { submitBtn.disabled = false; submitBtn.style.opacity = ''; });
   });
   $('resetBtn').addEventListener('click', function () { form.reset(); form.hidden = false; box.hidden = true; });
 })();

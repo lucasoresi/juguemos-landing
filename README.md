@@ -1,6 +1,6 @@
 # Juguemos — landing
 
-Sitio estático (un solo `index.html`, sin build). Se sube tal cual a Vercel.
+Sitio estático (un solo `index.html`, sin build). Se publica tal cual en Vercel.
 
 ## Probar en local
 
@@ -10,13 +10,18 @@ npx serve .
 
 ## Publicar en Vercel
 
-1. Subí esta carpeta a un repositorio de GitHub.
-2. En vercel.com → **Add New… → Project** → importá el repo.
-3. Framework Preset: **Other**. Sin build command, output directory: `.` (la raíz).
-4. Deploy.
+vercel.com → **Add New… → Project** → importá este repo → Framework Preset: **Other**, sin build command → **Deploy**.
+
+## Lista de espera
+
+El formulario guarda cada email en Supabase (proyecto `juguemos`, tabla `public.lista_espera`).
+
+- Desde la web solo se puede **anotar** (RLS + permiso de insert sobre `email`); nadie puede leer la lista con la clave pública.
+- Emails duplicados (sin importar mayúsculas) se ignoran; los inválidos se rechazan.
+- Para ver quiénes se anotaron: Supabase → Table Editor → `lista_espera`, o en el SQL Editor:
+  `select email, created_at from public.lista_espera order by created_at desc;`
 
 ## Pendientes
 
-- **Lista de espera:** el formulario muestra la confirmación pero no guarda los emails. Definí `WAITLIST_ENDPOINT` en el `<script>` del final de `index.html` (función de Vercel, Formspree, Supabase, etc.).
 - **Footer:** reemplazar `[EMAIL DE CONTACTO]`, `[INSTAGRAM]`, `[TÉRMINOS]` y `[PRIVACIDAD]`.
 - **Botón "Descargar":** hoy lleva a la lista de espera; cambiarlo por los links de las tiendas cuando la app esté publicada.
